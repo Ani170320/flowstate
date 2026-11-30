@@ -5,7 +5,7 @@ export const SEED_USERS: User[] = [
     id: 'user_1',
     name: 'Anirudh Gadgikar',
     email: 'anirudhgadgikar@gmail.com',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
     role: 'owner',
     department: 'Engineering',
     title: 'VP of Product & Eng',
