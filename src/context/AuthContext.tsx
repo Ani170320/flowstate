@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { User, Organization } from '@/types';
 import { authService } from '@/services/authService';
 import { memberService } from '@/services/memberService';
@@ -49,8 +49,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [activeOrg, setActiveOrg] = useState<Organization | null>(null);
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const isLoadingUserRef = useRef(false);
 
   const loadUserData = useCallback(async () => {
+    if (isLoadingUserRef.current) return;
+    isLoadingUserRef.current = true;
     try {
       // 1. On client mount, load cached user snapshot if present
       if (typeof window !== 'undefined') {
@@ -80,6 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       console.error('Failed to load auth user:', err);
     } finally {
+      isLoadingUserRef.current = false;
       setIsLoading(false);
     }
   }, []);
