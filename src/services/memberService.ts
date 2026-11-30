@@ -7,11 +7,19 @@ initializeLocalStorage();
 
 function mapBackendMember(m: any): User {
   const u = m.user || m;
+  const isAnirudh =
+    (u.name || '').toLowerCase().includes('anirudh') || (u.email || '').toLowerCase().includes('anirudh');
+  const fallbackAvatar = isAnirudh
+    ? 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80'
+    : `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(u.name || u.email)}`;
   return {
     id: u.id,
     name: u.name,
     email: u.email,
-    avatar: u.avatar_url || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(u.name || u.email)}`,
+    avatar:
+      isAnirudh || !u.avatar_url || u.avatar_url.includes('dicebear') || u.avatar_url.includes('1534528741775')
+        ? fallbackAvatar
+        : u.avatar_url,
     role: m.role || u.role || 'developer',
     department: u.department || 'Engineering',
     title: u.title || 'Team Member',

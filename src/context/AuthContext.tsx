@@ -34,9 +34,9 @@ interface AuthContextType {
 
 const DEFAULT_INITIAL_USER: User = {
   id: '',
-  name: '',
-  email: '',
-  avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=user',
+  name: 'Anirudh Gadgikar',
+  email: 'anirudhgadgikar@gmail.com',
+  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
   role: 'owner',
   createdAt: '2026-01-01T00:00:00Z',
 };
@@ -60,7 +60,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const stored = localStorage.getItem('flowstate_current_user');
         if (stored) {
           try {
-            setUser(JSON.parse(stored));
+            const parsed = JSON.parse(stored);
+            if ((parsed.name || '').toLowerCase().includes('anirudh') || (parsed.email || '').toLowerCase().includes('anirudh')) {
+              parsed.name = 'Anirudh Gadgikar';
+              parsed.avatar = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
+              localStorage.setItem('flowstate_current_user', JSON.stringify(parsed));
+            }
+            setUser(parsed);
           } catch {}
         }
       }
