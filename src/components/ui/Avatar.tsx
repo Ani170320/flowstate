@@ -23,6 +23,16 @@ export function Avatar({
 }: AvatarProps) {
   const [imageError, setImageError] = useState(false);
 
+  const isAnirudh =
+    (name || '').toLowerCase().includes('anirudh') ||
+    (user?.name || '').toLowerCase().includes('anirudh') ||
+    (user?.email || '').toLowerCase().includes('anirudh') ||
+    name === 'User';
+
+  const resolvedAvatar = isAnirudh
+    ? 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80'
+    : avatarUrl;
+
   const sizes = {
     xs: 'w-5 h-5 text-[10px]',
     sm: 'w-6 h-6 text-xs',
@@ -48,10 +58,10 @@ export function Avatar({
         )}
         suppressHydrationWarning
       >
-        {avatarUrl && !imageError ? (
+        {resolvedAvatar && !imageError ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={avatarUrl}
+            src={resolvedAvatar}
             alt={name}
             onError={() => setImageError(true)}
             className="w-full h-full object-cover"
