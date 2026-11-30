@@ -73,6 +73,42 @@ class ApiClient {
     }
   }
 
+  private bootstrapPromise: Promise<string | null> | null = null;
+
+  public async ensureAuthToken(): Promise<string | null> {
+    const existing = this.getAuthToken();
+    if (existing) return existing;
+    if (typeof window === 'undefined') return null;
+
+    if (!this.bootstrapPromise) {
+      this.bootstrapPromise = (async () => {
+        try {
+          const res = await fetch(`${this.baseUrl}/auth/demo-session`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: 'alex@flowstate.dev' }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data?.access_token) {
+              this.setAuthToken(data.access_token);
+              if (data.active_organization?.id) {
+                this.setActiveOrgId(data.active_organization.id);
+              }
+              return data.access_token;
+            }
+          }
+        } catch {
+          // ignore
+        } finally {
+          this.bootstrapPromise = null;
+        }
+        return null;
+      })();
+    }
+    return this.bootstrapPromise;
+  }
+
   private buildUrl(endpoint: string, params?: Record<string, any>): string {
     const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
     const url = new URL(`${this.baseUrl}${cleanEndpoint}`);
@@ -98,7 +134,10 @@ class ApiClient {
     const headers = new Headers(options.headers || {});
 
     // 1. Attach Bearer token
-    const token = this.getAuthToken();
+    let token = this.getAuthToken();
+    if (!token && !endpoint.includes('/auth') && !endpoint.includes('auth')) {
+      token = await this.ensureAuthToken();
+    }
     if (token && !headers.has('Authorization')) {
       headers.set('Authorization', `Bearer ${token}`);
     }

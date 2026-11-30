@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { Project, Task, Team, Activity, Notification, TaskStatus, Priority, Subtask, Comment } from '@/types';
 import { projectService } from '@/services/projectService';
 import { taskService } from '@/services/taskService';
@@ -93,7 +93,23 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [isCopilotOpen, setIsCopilotOpen] = useState(false);
 
+  // Guards against concurrent spam & infinite re-renders
+  const isRefreshingRef = useRef(false);
+  const lastRefreshTimeRef = useRef(0);
+  const selectedTaskIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    selectedTaskIdRef.current = selectedTask?.id || null;
+  }, [selectedTask]);
+
   const refreshData = useCallback(async () => {
+    const now = Date.now();
+    if (isRefreshingRef.current || now - lastRefreshTimeRef.current < 800) {
+      return;
+    }
+    isRefreshingRef.current = true;
+    lastRefreshTimeRef.current = now;
+
     try {
       const [p, t, tm, a, n] = await Promise.all([
         projectService.getProjects(),
@@ -109,16 +125,17 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       setNotifications(n);
 
       // Keep selectedTask in sync if open
-      if (selectedTask) {
-        const found = t.find((task) => task.id === selectedTask.id);
+      if (selectedTaskIdRef.current) {
+        const found = t.find((task) => task.id === selectedTaskIdRef.current);
         if (found) setSelectedTask(found);
       }
     } catch (err) {
       console.error('Failed to load workspace data:', err);
     } finally {
+      isRefreshingRef.current = false;
       setIsLoading(false);
     }
-  }, [user.id, selectedTask]);
+  }, [user.id]);
 
   const broadcastSync = useCallback(() => {
     try {
@@ -159,12 +176,10 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     };
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    window.addEventListener('focus', handleVisibilityChange);
 
     return () => {
       window.removeEventListener(SYNC_EVENT, handleSync);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('focus', handleVisibilityChange);
       if (bc) bc.close();
     };
   }, [refreshData]);
