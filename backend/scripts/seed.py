@@ -18,7 +18,7 @@ DEMO_USERS = [
     {
         "id": "11111111-1111-1111-1111-111111111111",
         "email": "alex@flowstate.dev",
-        "name": "Alex Rivera",
+        "name": "Anirudh Gadgikar",
         "title": "Lead Product Manager",
         "department": "Product",
         "role": UserRole.OWNER,

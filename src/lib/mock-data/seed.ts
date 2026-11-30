@@ -3,8 +3,8 @@ import { User, Project, Task, Team, Activity, Notification, ProjectFile, Comment
 export const SEED_USERS: User[] = [
   {
     id: 'user_1',
-    name: 'Alex Rivera',
-    email: 'alex.rivera@flowstate.dev',
+    name: 'Anirudh Gadgikar',
+    email: 'anirudhgadgikar@gmail.com',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
     role: 'owner',
     department: 'Engineering',
@@ -107,7 +107,7 @@ export const SEED_USERS: User[] = [
   },
 ];
 
-export const CURRENT_USER = SEED_USERS[0]; // Alex Rivera
+export const CURRENT_USER = SEED_USERS[0]; // Anirudh Gadgikar
 
 export const SEED_TEAMS: Team[] = [
   {
@@ -310,7 +310,7 @@ export const SEED_TASKS: Task[] = [
     description: 'Ensure focus trap, ESC key dismissal, ARIA attributes, and backdrop blur with smooth scale-in transitions.',
     status: 'in_progress',
     priority: 'high',
-    assigneeId: 'user_1', // Alex Rivera (My Task)
+    assigneeId: 'user_1', // Anirudh Gadgikar (My Task)
     creatorId: 'user_2',
     dueDate: '2026-11-20',
     startDate: '2026-11-12',
@@ -393,7 +393,7 @@ export const SEED_TASKS: Task[] = [
     description: 'Add fluid 60fps swipe-to-complete, swipe-to-archive gestures with haptic feedback on iOS/Android.',
     status: 'todo',
     priority: 'medium',
-    assigneeId: 'user_1', // Alex Rivera (My Task)
+    assigneeId: 'user_1', // Anirudh Gadgikar (My Task)
     creatorId: 'user_7',
     dueDate: '2026-11-26',
     estimatedHours: 14,
@@ -469,7 +469,7 @@ export const SEED_TASKS: Task[] = [
     description: 'Allow typing e.g. "assign high priority bug to Marcus due Friday" and parse into structured task creation.',
     status: 'in_review',
     priority: 'high',
-    assigneeId: 'user_1', // Alex Rivera (My Task)
+    assigneeId: 'user_1', // Anirudh Gadgikar (My Task)
     creatorId: 'user_6',
     dueDate: '2026-11-19',
     startDate: '2026-11-10',
@@ -660,7 +660,7 @@ export const SEED_TASKS: Task[] = [
     description: 'Display member avatar, completed count, active load, and on-time completion percentage metrics.',
     status: 'todo',
     priority: 'low',
-    assigneeId: 'user_1', // Alex Rivera (My Task)
+    assigneeId: 'user_1', // Anirudh Gadgikar (My Task)
     creatorId: 'user_2',
     dueDate: '2026-12-10',
     estimatedHours: 10,
@@ -687,7 +687,7 @@ export const SEED_TASKS: Task[] = [
     description: 'Support Linear-style G then D for dashboard, G then P for projects, C for new task modal.',
     status: 'in_progress',
     priority: 'urgent',
-    assigneeId: 'user_1', // Alex Rivera (My Task)
+    assigneeId: 'user_1', // Anirudh Gadgikar (My Task)
     creatorId: 'user_2',
     dueDate: '2026-11-19',
     startDate: '2026-11-14',
